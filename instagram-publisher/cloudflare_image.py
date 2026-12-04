@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Generate a clean photo-style Instagram image with Cloudflare Workers AI.
+"""Generate Instagram-ready romantic Indian fashion photo previews with Cloudflare Workers AI.
 
-This module generates standalone AI image previews and is not connected to
-legacy Wikimedia image sourcing or publishing state.
+This module generates standalone AI image previews. It does not publish to Instagram.
 """
 from __future__ import annotations
 
@@ -24,13 +23,22 @@ API_ROOT = "https://api.cloudflare.com/client/v4/accounts"
 MAX_RESPONSE_BYTES = 30 * 1024 * 1024
 
 DEFAULT_PROMPT = (
-    "Create a breathtaking, colourful, photorealistic underwater scene featuring "
-    "a graceful bioluminescent jellyfish drifting through a vibrant deep-sea world. "
-    "Show luminous blue, violet and turquoise light, delicate transparent textures, "
-    "tiny glowing marine organisms and rich natural depth. Cinematic wildlife "
-    "photography, crisp detail, immersive composition. Vertical 9:16. Absolutely "
-    "no text, letters, captions, logos, watermarks, borders, panels, boxes, "
-    "poster design, infographic, or graphic overlays."
+    "Create a beautiful, photorealistic editorial fashion photograph of an "
+    "adult Indian woman, around 28–40 years old, with a warm natural expression "
+    "and graceful confident presence. She wears an elegant, tasteful Indian "
+    "saree with a coordinated blouse, finely detailed fabric and refined styling. "
+    "Romantic mood, gentle natural smile, soft expressive eyes, graceful relaxed "
+    "pose, subtle movement in the saree, tasteful glamour, natural realistic "
+    "skin texture and believable human proportions. Set the scene in a beautiful "
+    "warmly lit Indian home courtyard or garden with soft golden-hour light, "
+    "cinematic depth of field and an uncluttered background. Premium lifestyle "
+    "photography, authentic Indian visual details, elegant composition, sharp "
+    "focus on the subject, natural colours. Vertical 9:16 composition. "
+    "Show one adult woman only. Keep the image tasteful and non-explicit. "
+    "ABSOLUTELY NO text, letters, captions, logos, watermarks, borders, panels, "
+    "boxes, banners, posters, infographics, graphic overlays, collage layouts, "
+    "unrelated subjects, random objects, fantasy creatures, underwater scenes, "
+    "or unrelated scenery."
 )
 
 
@@ -122,7 +130,7 @@ def main() -> int:
     if len(args.prompt.strip()) < 20:
         raise RuntimeError("Prompt must contain at least 20 characters.")
     print(f"Image model: {MODEL}")
-    print("Generating one vertical master image with Cloudflare Workers AI...")
+    print("Generating romantic Indian fashion photo variants with Cloudflare Workers AI...")
     image_bytes = cloudflare_generate(args.prompt.strip(), account_id, token)
     save_variants(image_bytes, Path(args.output_dir))
     print("Generation test completed. No Instagram post or story was published.")
