@@ -50,7 +50,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install Pillow
 
-      - name: Generate two distinct daily image candidates
+      - name: Generate four distinct daily carousel images
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -61,12 +61,13 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           SLOT="${{ steps.schedule.outputs.slot }}"
-          if [ "$SLOT" = "morning" ]; then
-            IMAGE="cloudflare-preview/look-1-feed-4x5.jpg"
-          else
-            IMAGE="cloudflare-preview/look-2-feed-4x5.jpg"
-          fi
-          python instagram-publisher/prepare_daily_post.py --date "${{ steps.schedule.outputs.date }}" --slot "$SLOT" --image "$IMAGE"
+          IMAGES=(
+            cloudflare-preview/look-1-feed-4x5.jpg
+            cloudflare-preview/look-2-feed-4x5.jpg
+            cloudflare-preview/look-3-feed-4x5.jpg
+            cloudflare-preview/look-4-feed-4x5.jpg
+          )
+          python instagram-publisher/prepare_daily_post.py --date "${{ steps.schedule.outputs.date }}" --slot "$SLOT" --images "${IMAGES[@]}"
 
       - name: Commit image and queued manifest
         run: |
@@ -76,7 +77,7 @@ jobs:
           git commit -m "Prepare Instagram ${{ steps.schedule.outputs.slot }} post for ${{ steps.schedule.outputs.date }}"
           git push origin HEAD:main
 
-      - name: Publish Feed photo
+      - name: Publish four-photo Feed carousel
         env:
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
