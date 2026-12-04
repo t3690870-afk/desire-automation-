@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       prompt:
-        description: "Optional custom fashion portrait prompt (leave blank for the default sleeveless-blouse style)"
+        description: "Optional custom fashion portrait prompt (leave blank for the default saree with matching sleeved blouse style)"
         required: false
         type: string
 
