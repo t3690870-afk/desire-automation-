@@ -40,15 +40,14 @@ DEFAULT_PROMPT = (
 )
 
 POSE_VARIATIONS = (
-    "Variation 1: a new adult Indian woman with a distinct face and hairstyle, "
-    "standing in a relaxed three-quarter pose with one hand resting naturally "
-    "at her hip; wear a classic black opaque lingerie set with simple elegant "
-    "detailing and a calm confident expression.",
+    "Variation 1: a distinct adult Indian woman with a different face and hairstyle, "
+    "standing in a relaxed three-quarter pose near a bright home window; wear a "
+    "fully opaque sleeveless blouse in a rich jewel tone with tasteful coverage.",
     "Variation 2: a different adult Indian woman with a clearly different face "
-    "and hairstyle, seated upright in a graceful side-angled pose with one hand "
-    "lightly touching her hair; wear a contrasting deep burgundy opaque lingerie "
-    "set. Make this a newly generated, visibly different photograph, not a crop "
-    "or duplicate of Variation 1."
+    "and hairstyle, seated naturally on a sofa with one hand lightly touching her "
+    "hair; wear a fully opaque sleeveless blouse in a contrasting soft pastel "
+    "color with tasteful coverage. Make this a newly generated, visibly different "
+    "photograph, not a crop or duplicate of Variation 1."
 )
 
 
