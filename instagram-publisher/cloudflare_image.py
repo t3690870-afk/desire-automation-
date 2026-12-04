@@ -137,15 +137,17 @@ def main() -> int:
     token = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
     if not account_id or not token:
         raise RuntimeError("Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN GitHub Actions secret.")
-    if len(args.prompt.strip()) < 20:
+    base_prompt = (args.prompt or DEFAULT_PROMPT).strip()
+    if len(base_prompt) < 20:
         raise RuntimeError("Prompt must contain at least 20 characters.")
     print(f"Image model: {MODEL}")
-    print("Generating romantic Indian fashion photo variants with Cloudflare Workers AI...")
-    image_bytes = cloudflare_generate(args.prompt.strip(), account_id, token)
-    save_variants(image_bytes, Path(args.output_dir))
-    print("Generation test completed. No Instagram post or story was published.")
+    print("Generating two distinct upper-body glamour-fashion photos with Cloudflare Workers AI...")
+    for index, variation in enumerate(POSE_VARIATIONS, start=1):
+        print(f"Generating distinct look {index}/2...")
+        image_bytes = cloudflare_generate(f"{base_prompt} {variation}", account_id, token)
+        save_variants(image_bytes, Path(args.output_dir), f"look-{index}")
+    print("Generation test completed: two distinct photos, each with Feed and Story crops. No Instagram post or story was published.")
     return 0
-
 
 if __name__ == "__main__":
     try:
