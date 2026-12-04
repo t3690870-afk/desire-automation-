@@ -23,22 +23,32 @@ API_ROOT = "https://api.cloudflare.com/client/v4/accounts"
 MAX_RESPONSE_BYTES = 30 * 1024 * 1024
 
 DEFAULT_PROMPT = (
-    "Create a beautiful, photorealistic editorial fashion photograph of an "
-    "adult Indian woman, around 28–40 years old, with a warm natural expression "
-    "and graceful confident presence. She wears an elegant, tasteful Indian "
-    "saree with a coordinated blouse, finely detailed fabric and refined styling. "
-    "Romantic mood, gentle natural smile, soft expressive eyes, graceful relaxed "
-    "pose, subtle movement in the saree, tasteful glamour, natural realistic "
-    "skin texture and believable human proportions. Set the scene in a beautiful "
-    "warmly lit Indian home courtyard or garden with soft golden-hour light, "
-    "cinematic depth of field and an uncluttered background. Premium lifestyle "
-    "photography, authentic Indian visual details, elegant composition, sharp "
-    "focus on the subject, natural colours. Vertical 9:16 composition. "
-    "Show one adult woman only. Keep the image tasteful and non-explicit. "
+    "Create a photorealistic, tasteful glamour-fashion portrait of one clearly "
+    "adult Indian woman, age 30–40. Frame her from the waist/upper hips to just "
+    "above her head; this is a close upper-body portrait, NOT a full-body image. "
+    "She wears only a stylish fitted sleeveless blouse as her upper garment, "
+    "with a fashionable deep but tasteful neckline. Show a natural, non-nude "
+    "cleavage line, bare shoulders and arms, and a visible section of midriff "
+    "with her navel clearly in frame. The blouse must not be covered by a saree, "
+    "shawl, dupatta or other drape. Emphasize the blouse styling, neckline and "
+    "visible midriff through elegant fashion photography, without nudity or "
+    "explicit sexual content. Give her a confident, warm, attractive expression, "
+    "natural pose, realistic skin texture and believable adult proportions. "
+    "Use soft flattering studio-style light and a simple softly blurred neutral "
+    "background; keep the woman and the upper-body framing as the clear focus. "
+    "Vertical portrait composition. One woman only. "
     "ABSOLUTELY NO text, letters, captions, logos, watermarks, borders, panels, "
     "boxes, banners, posters, infographics, graphic overlays, collage layouts, "
-    "unrelated subjects, random objects, fantasy creatures, underwater scenes, "
-    "or unrelated scenery."
+    "extra people, random foreground objects, fantasy creatures or unrelated scenery."
+)
+
+POSE_VARIATIONS = (
+    "Variation 1: face the camera in a relaxed three-quarter pose, one hand "
+    "resting lightly at the waist; use a rich jewel-toned sleeveless blouse.",
+    "Variation 2: a distinctly different seated or side-angled pose, shoulders "
+    "turned slightly toward the camera and one hand gently near the hair; use "
+    "a contrasting blouse colour and a different neckline detail. This must be "
+    "a newly generated, visibly different photograph, not a crop or duplicate."
 )
 
 
@@ -91,7 +101,7 @@ def cloudflare_generate(prompt: str, account_id: str, token: str) -> bytes:
     return image_bytes
 
 
-def save_variants(image_bytes: bytes, output_dir: Path) -> None:
+def save_variants(image_bytes: bytes, output_dir: Path, prefix: str) -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     try:
         with Image.open(BytesIO(image_bytes)) as original:
@@ -120,7 +130,7 @@ def save_variants(image_bytes: bytes, output_dir: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--prompt", default=DEFAULT_PROMPT)
+    parser.add_argument("--prompt", default=None)
     parser.add_argument("--output-dir", default="cloudflare-preview")
     args = parser.parse_args()
     account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
