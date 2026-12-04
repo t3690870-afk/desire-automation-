@@ -40,14 +40,10 @@ DEFAULT_PROMPT = (
 )
 
 POSE_VARIATIONS = (
-    "Variation 1: a distinct adult Indian woman with a different face and hairstyle, "
-    "standing in a relaxed three-quarter pose near a bright home window; wear a "
-    "fully opaque sleeveless blouse in a rich jewel tone with tasteful coverage.",
-    "Variation 2: a different adult Indian woman with a clearly different face "
-    "and hairstyle, seated naturally on a sofa with one hand lightly touching her "
-    "hair; wear a fully opaque sleeveless blouse in a contrasting soft pastel "
-    "color with tasteful coverage. Make this a newly generated, visibly different "
-    "photograph, not a crop or duplicate of Variation 1."
+    "Variation 1: a distinct adult Indian woman, standing in a relaxed three-quarter pose near a bright home window; rich jewel-tone fully opaque sleeveless blouse.",
+    "Variation 2: a different adult Indian woman with a different face and hairstyle, seated naturally on a sofa; pastel fully opaque sleeveless blouse.",
+    "Variation 3: a different adult Indian woman, gently smiling while arranging flowers on a home balcony; warm contrasting fully opaque sleeveless blouse.",
+    "Variation 4: a different adult Indian woman, casually standing beside a bookshelf in a lived-in home; a fresh blouse color and relaxed candid pose. Make this clearly distinct from the other three."
 )
 
 
@@ -140,12 +136,12 @@ def main() -> int:
     if len(base_prompt) < 20:
         raise RuntimeError("Prompt must contain at least 20 characters.")
     print(f"Image model: {MODEL}")
-    print("Generating two distinct upper-body glamour-fashion photos with Cloudflare Workers AI...")
+    print("Generating four distinct everyday fashion photos with Cloudflare Workers AI...")
     for index, variation in enumerate(POSE_VARIATIONS, start=1):
-        print(f"Generating distinct look {index}/2...")
+        print(f"Generating distinct look {index}/4...")
         image_bytes = cloudflare_generate(f"{base_prompt} {variation}", account_id, token)
         save_variants(image_bytes, Path(args.output_dir), f"look-{index}")
-    print("Generation test completed: two distinct photos, each with Feed and Story crops. No Instagram post or story was published.")
+    print("Generation test completed: four distinct photos, each with Feed and Story crops. No Instagram post or story was published.")
     return 0
 
 if __name__ == "__main__":
