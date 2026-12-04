@@ -27,7 +27,7 @@ DEFAULT_PROMPT = (
     "clearly adult 25-year-old Indian woman. She has a beautiful natural face, "
     "realistic and proportionate body shape, and an elegant, confident presence. "
     "She wears a beautifully draped traditional saree with neat pleats and a perfectly "
-    "matching, fully opaque blouse with sleeves. The blouse has a tasteful neckline "
+    "matching, fully opaque sleeveless blouse with a stylish, secure fit. The blouse has a tasteful neckline "
     "and comfortable, modest fashion coverage. Show the saree drape and blouse clearly "
     "in a flattering three-quarter or full-length composition. Use a graceful, relaxed "
     "pose, a natural home or courtyard setting, soft daylight, subtle realistic skin "
@@ -40,10 +40,10 @@ DEFAULT_PROMPT = (
 )
 
 POSE_VARIATIONS = (
-    "Variation 1: a distinct adult Indian woman standing in a relaxed three-quarter pose near a bright home window, wearing a deep jewel-tone saree with a matching short-sleeved blouse.",
-    "Variation 2: a different adult Indian woman seated naturally on a traditional wooden chair, wearing a pastel saree with a coordinated elbow-sleeved blouse; a different face and hairstyle.",
-    "Variation 3: a different adult Indian woman gently smiling on a home veranda, wearing a richly colored saree with a contrasting sleeved blouse and neatly arranged pleats.",
-    "Variation 4: a different adult Indian woman standing beside flowering plants in a courtyard, wearing a fresh saree color and a perfectly matching sleeved blouse; clearly distinct from the other three."
+    "Variation 1: a distinct adult Indian woman standing in a relaxed three-quarter pose near a bright home window, wearing a deep jewel-tone saree with a matching sleeveless blouse.",
+    "Variation 2: a different adult Indian woman seated naturally on a traditional wooden chair, wearing a pastel saree with a coordinated sleeveless blouse; a different face and hairstyle.",
+    "Variation 3: a different adult Indian woman gently smiling on a home veranda, wearing a richly colored saree with a contrasting sleeveless blouse and neatly arranged pleats.",
+    "Variation 4: a different adult Indian woman standing beside flowering plants in a courtyard, wearing a fresh saree color and a perfectly matching sleeveless blouse; clearly distinct from the other three."
 )
 
 
