@@ -4,27 +4,22 @@
     {
       "id": "YYYY-MM-DD-01",
       "status": "draft",
-      "topic": "temple-history",
+      "topic": "romantic-indian-saree-beauty",
       "language": "te",
-      "title": "మీకు ఈ అద్భుతమైన విషయం తెలుసా?",
-      "description": "ఇక్కడ నిజ నిర్ధారణ చేసిన ఆసక్తికరమైన విషయాన్ని 2–4 చిన్న వాక్యాల్లో వివరించండి. చదివేవారికి కొత్త విషయం తెలిసేలా సులభమైన తెలుగులో రాయండి.",
-      "call_to_action": "ఇలాంటి మరిన్ని ఆసక్తికరమైన విషయాల కోసం Instagram Automation ను Follow చేయండి!",
+      "title": "చీరలో ఆమె అందం… చూపుల్లో ఓ మధురమైన ప్రేమ",
+      "description": "సంప్రదాయ చీరకట్టులో సహజమైన చిరునవ్వు, సున్నితమైన చూపులు, అందమైన వాతావరణం — ప్రతి ఫ్రేమ్‌లోనూ ఓ మధురమైన భావం.",
+      "call_to_action": "ఈ అందమైన ఫోటో మీకు నచ్చితే మీ అభిప్రాయం చెప్పండి ❤️",
       "hashtags": [
-        "#InstagramAutomation",
-        "#TeluguFacts",
-        "#IndianHistory",
-        "#TempleFacts"
+        "#SareeBeauty",
+        "#TeluguInstagram",
+        "#RomanticVibes",
+        "#IndianBeauty",
+        "#TraditionalElegance"
       ],
       "image_url": "https://raw.githubusercontent.com/OWNER/REPOSITORY/main/posts/images/YYYY-MM-DD/post-01.jpg",
-      "alt_text": "ఈ చిత్రంలో కనిపించే అంశాన్ని స్పష్టంగా వివరించండి.",
-      "is_factual": true,
-      "sources": [
-        {
-          "title": "Official or trustworthy source title",
-          "url": "https://example.com/source",
-          "checked_at": "YYYY-MM-DD"
-        }
-      ]
+      "alt_text": "సంప్రదాయ చీరలో సహజమైన చిరునవ్వుతో కనిపిస్తున్న వయోజన భారతీయ మహిళ.",
+      "is_factual": false,
+      "sources": []
     }
   ]
 }
