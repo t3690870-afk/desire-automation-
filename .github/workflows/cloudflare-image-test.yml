@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       prompt:
-        description: "Image subject or scene (leave blank for a colourful underwater nature scene)"
+        description: "Optional custom romantic Indian fashion photo prompt (leave blank for the default saree beauty style)"
         required: false
         type: string
 
@@ -47,7 +47,7 @@ jobs:
       - name: Upload preview images
         uses: actions/upload-artifact@v4
         with:
-          name: instagram-cloudflare-image-preview
+          name: instagram-romantic-fashion-image-preview
           path: cloudflare-preview/
           if-no-files-found: error
           retention-days: 7
