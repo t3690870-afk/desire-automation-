@@ -1,0 +1,36 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+.next/
+coverage/
+.cache/
+.tmp/
+temp/
+tmp/
+
+# Local databases and media
+*.sqlite
+*.sqlite3
+*.db
+media/
+renders/
+uploads/
+
+# Logs and OS/editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
