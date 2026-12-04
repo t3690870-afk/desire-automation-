@@ -23,29 +23,34 @@ API_ROOT = "https://api.cloudflare.com/client/v4/accounts"
 MAX_RESPONSE_BYTES = 30 * 1024 * 1024
 
 DEFAULT_PROMPT = (
-    "Create a high-quality photorealistic Indian fashion-catalogue portrait of "
-    "one adult woman, age 30–40, with a confident friendly expression. Compose "
-    "a close waist-up portrait, from the waist to just above the head; do not "
-    "show a full-body view. She wears a fashionable sleeveless blouse with a "
-    "modern, elegant neckline. Her shoulders and arms are visible, and the "
-    "blouse styling leaves a tasteful section of midriff visible, including "
-    "her navel, as in a contemporary fashion editorial. Keep the styling "
-    "non-explicit and fully clothed. Use a flattering natural pose, realistic "
-    "skin texture, natural adult proportions, soft professional portrait "
-    "lighting and a plain softly blurred studio background. Keep the woman "
-    "large and central in the frame, with minimal background detail. Vertical "
-    "portrait composition. One adult woman only. "
+    "Create a high-quality photorealistic Indian lingerie-fashion editorial "
+    "featuring one fictional adult woman, age 30–40, with a confident, warm "
+    "expression and natural, realistic body proportions. She wears only a "
+    "tasteful matching opaque lingerie set: a well-fitted bra and matching "
+    "high-waisted briefs. The fabric must be fully opaque and provide complete "
+    "coverage of breasts and intimate areas; no transparency or nudity. Use a "
+    "flattering close portrait framed from the upper thighs to just above the "
+    "head, so the lingerie styling is clear without showing a full-body view. "
+    "Keep the look attractive and softly sensual but elegant, like a premium "
+    "fashion catalogue, never exaggerated or explicit. Use a relaxed natural "
+    "model pose, realistic skin texture, natural curves, soft professional "
+    "portrait lighting and a plain softly blurred studio background. Keep the "
+    "woman large and central, with minimal background detail. Vertical portrait "
+    "composition. One adult woman only. No saree, blouse, robe or outerwear. "
     "No text, letters, captions, logos, watermarks, borders, panels, banners, "
     "posters, graphic overlays, collage layouts, extra people or unrelated objects."
 )
 
 POSE_VARIATIONS = (
-    "Variation 1: face the camera in a relaxed three-quarter pose, one hand "
-    "resting lightly at the waist; use a rich jewel-toned sleeveless blouse.",
-    "Variation 2: a distinctly different seated or side-angled pose, shoulders "
-    "turned slightly toward the camera and one hand gently near the hair; use "
-    "a contrasting blouse colour and a different neckline detail. This must be "
-    "a newly generated, visibly different photograph, not a crop or duplicate."
+    "Variation 1: a new adult Indian woman with a distinct face and hairstyle, "
+    "standing in a relaxed three-quarter pose with one hand resting naturally "
+    "at her hip; wear a classic black opaque lingerie set with simple elegant "
+    "detailing and a calm confident expression.",
+    "Variation 2: a different adult Indian woman with a clearly different face "
+    "and hairstyle, seated upright in a graceful side-angled pose with one hand "
+    "lightly touching her hair; wear a contrasting deep burgundy opaque lingerie "
+    "set. Make this a newly generated, visibly different photograph, not a crop "
+    "or duplicate of Variation 1."
 )
 
 
