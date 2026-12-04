@@ -1,0 +1,27 @@
+name: Instagram automation code checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: python -m pip install --upgrade pip Pillow
+      - name: Compile all Python files
+        run: python -m compileall -q instagram-publisher tests
+      - name: Check Feed scripts expose command help
+        run: |
+          python instagram-publisher/prepare_daily_post.py --help
+          python instagram-publisher/publish_feed.py --help
