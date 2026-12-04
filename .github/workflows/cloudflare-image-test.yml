@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       prompt:
-        description: "Optional custom romantic Indian fashion photo prompt (leave blank for the default saree beauty style)"
+        description: "Optional custom fashion portrait prompt (leave blank for the default sleeveless-blouse style)"
         required: false
         type: string
 
@@ -32,7 +32,7 @@ jobs:
       - name: Install Pillow
         run: python -m pip install --upgrade pip Pillow
 
-      - name: Generate Feed and Story image variants
+      - name: Generate two distinct Feed and Story image sets
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
