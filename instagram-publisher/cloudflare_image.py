@@ -23,27 +23,27 @@ API_ROOT = "https://api.cloudflare.com/client/v4/accounts"
 MAX_RESPONSE_BYTES = 30 * 1024 * 1024
 
 DEFAULT_PROMPT = (
-    "Create a natural, photorealistic everyday fashion photograph of one clearly adult "
-    "Indian woman around 35–45 years old, with a warm mature face and realistic, "
-    "naturally curvy proportions. She wears a stylish, fully opaque sleeveless Indian "
-    "blouse as a standalone fashion top, paired with a simple matching skirt visible "
-    "only at the lower edge of the frame. No saree, no pallu, no dupatta, no shawl, "
-    "no jacket, and no lingerie. The blouse has a tasteful neckline and normal "
-    "fashion coverage. Frame from the waist up, with the woman filling most of the "
-    "vertical composition. Use a relaxed, candid pose, a natural home interior, "
-    "soft window light, subtle realistic skin texture, and an authentic phone-camera "
-    "photography feel rather than a glossy fashion-model or studio look. Each image "
-    "must have a different adult woman's face, hairstyle, pose, blouse color, and "
-    "ordinary home background. Attractive, confident, tasteful, non-explicit fashion "
+    "Create a natural, photorealistic everyday Indian saree fashion photograph of one "
+    "clearly adult 25-year-old Indian woman. She has a beautiful natural face, "
+    "realistic and proportionate body shape, and an elegant, confident presence. "
+    "She wears a beautifully draped traditional saree with neat pleats and a perfectly "
+    "matching, fully opaque blouse with sleeves. The blouse has a tasteful neckline "
+    "and comfortable, modest fashion coverage. Show the saree drape and blouse clearly "
+    "in a flattering three-quarter or full-length composition. Use a graceful, relaxed "
+    "pose, a natural home or courtyard setting, soft daylight, subtle realistic skin "
+    "texture, and an authentic phone-camera photography feel rather than a glossy "
+    "studio or fashion-model look. Each image must show a different adult woman's "
+    "face, hairstyle, saree color, blouse design, pose, and ordinary Indian home "
+    "background. Attractive, graceful, tasteful, fully clothed traditional fashion "
     "photography. No nudity, no transparent fabric, no exposed intimate areas, no "
     "body-part close-ups, no text, no logos, no watermarks, no borders, no collage."
 )
 
 POSE_VARIATIONS = (
-    "Variation 1: a distinct adult Indian woman, standing in a relaxed three-quarter pose near a bright home window; rich jewel-tone fully opaque sleeveless blouse.",
-    "Variation 2: a different adult Indian woman with a different face and hairstyle, seated naturally on a sofa; pastel fully opaque sleeveless blouse.",
-    "Variation 3: a different adult Indian woman, gently smiling while arranging flowers on a home balcony; warm contrasting fully opaque sleeveless blouse.",
-    "Variation 4: a different adult Indian woman, casually standing beside a bookshelf in a lived-in home; a fresh blouse color and relaxed candid pose. Make this clearly distinct from the other three."
+    "Variation 1: a distinct adult Indian woman standing in a relaxed three-quarter pose near a bright home window, wearing a deep jewel-tone saree with a matching short-sleeved blouse.",
+    "Variation 2: a different adult Indian woman seated naturally on a traditional wooden chair, wearing a pastel saree with a coordinated elbow-sleeved blouse; a different face and hairstyle.",
+    "Variation 3: a different adult Indian woman gently smiling on a home veranda, wearing a richly colored saree with a contrasting sleeved blouse and neatly arranged pleats.",
+    "Variation 4: a different adult Indian woman standing beside flowering plants in a courtyard, wearing a fresh saree color and a perfectly matching sleeved blouse; clearly distinct from the other three."
 )
 
 
