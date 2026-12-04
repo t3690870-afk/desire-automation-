@@ -110,8 +110,8 @@ def save_variants(image_bytes: bytes, output_dir: Path, prefix: str) -> None:
                 raise RuntimeError(f"Generated image resolution is too small: {original.width}x{original.height}")
             story = ImageOps.fit(original, (1080, 1920), method=Image.Resampling.LANCZOS, centering=(0.5, 0.5))
             feed = ImageOps.fit(original, (1080, 1350), method=Image.Resampling.LANCZOS, centering=(0.5, 0.48))
-            story_path = output_dir / "story-9x16.jpg"
-            feed_path = output_dir / "feed-4x5.jpg"
+            story_path = output_dir / f"{prefix}-story-9x16.jpg"
+            feed_path = output_dir / f"{prefix}-feed-4x5.jpg"
             story.save(story_path, "JPEG", quality=94, optimize=True, progressive=True)
             feed.save(feed_path, "JPEG", quality=94, optimize=True, progressive=True)
             for path, expected in ((story_path, (1080, 1920)), (feed_path, (1080, 1350))):
