@@ -18,9 +18,9 @@ if not API_KEY:
 
 OUT = pathlib.Path("pixabay-fashion-collection")
 OUT.mkdir(parents=True, exist_ok=True)
-CACHE = pathlib.Path(".pixabay-cache/search.json")
+CACHE = pathlib.Path(".pixabay-cache/glamour-search-v2.json")
 CACHE.parent.mkdir(parents=True, exist_ok=True)
-QUERY = "glamour fashion model editorial"
+QUERY = "adult glamour portrait sensual editorial"
 HEADERS = {"User-Agent": "PixabayFashionCollector/1.0 (GitHub Actions)"}
 
 def fetch_json(url):
@@ -43,7 +43,7 @@ if data is None:
         "key": API_KEY,
         "q": QUERY,
         "image_type": "photo",
-        "category": "fashion",
+        "category": "people",
         "orientation": "vertical",
         "safesearch": "true",
         "order": "popular",
