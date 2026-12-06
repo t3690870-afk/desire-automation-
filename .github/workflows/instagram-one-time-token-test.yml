@@ -1,0 +1,111 @@
+name: Instagram One-Time Token Test
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_publish:
+        description: 'Type POST to publish these four images to Instagram'
+        required: true
+        type: string
+      caption:
+        description: 'Optional caption for the test carousel'
+        required: false
+        default: 'Testing our Instagram connection! 🐒🐊'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish-test-carousel:
+    if: ${{ inputs.confirm_publish == 'POST' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Publish the four uploaded images as one Instagram carousel
+        env:
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          CAPTION: ${{ inputs.caption }}
+        run: |
+          python - <<'PY'
+          import json, os, sys, time
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+
+          ig = os.environ.get("META_IG_USER_ID", "").strip()
+          token = os.environ.get("META_ACCESS_TOKEN", "").strip()
+          caption = os.environ.get("CAPTION", "").strip()
+          if not ig or not token:
+              raise SystemExit("Missing META_IG_USER_ID or META_ACCESS_TOKEN GitHub secret.")
+
+          base = "https://graph.facebook.com/v27.0"
+          repo = "t3690870-afk/desire-automation-"
+          files = [
+              "ChatGPT%20Image%20Jul%2011,%202025,%2003_50_22%20PM.png",
+              "ChatGPT%20Image%20Jul%2011,%202025,%2003_50_27%20PM.png",
+              "ChatGPT%20Image%20Jul%2011,%202025,%2003_50_33%20PM.png",
+              "ChatGPT%20Image%20Jul%2011,%202025,%2003_50_38%20PM.png",
+          ]
+          urls = [f"https://raw.githubusercontent.com/{repo}/main/{name}" for name in files]
+
+          def api(method, edge, params):
+              data = urlencode(params).encode()
+              url = f"{base}/{edge}"
+              if method == "GET":
+                  url += "?" + data.decode()
+                  data = None
+              req = Request(url, data=data, headers={"Content-Type":"application/x-www-form-urlencoded"}, method=method)
+              try:
+                  with urlopen(req, timeout=60) as response:
+                      result = json.loads(response.read().decode())
+              except HTTPError as e:
+                  raise RuntimeError(f"Meta HTTP {e.code}: {e.read().decode(errors='replace')[:2500]}")
+              except (URLError, TimeoutError) as e:
+                  raise RuntimeError(f"Connection error: {e}")
+              if "error" in result:
+                  raise RuntimeError(f"Meta API error: {result['error']}")
+              return result
+
+          def wait_ready(cid):
+              for _ in range(30):
+                  state = api("GET", cid, {"fields":"status_code", "access_token":token}).get("status_code")
+                  print(f"Container {cid}: {state}")
+                  if state == "FINISHED":
+                      return
+                  if state in ("ERROR", "EXPIRED"):
+                      raise RuntimeError(f"Container {cid} ended with {state}")
+                  time.sleep(10)
+              raise RuntimeError(f"Timed out waiting for {cid}")
+
+          child_ids = []
+          for i, url in enumerate(urls, 1):
+              child = api("POST", f"{ig}/media", {
+                  "image_url":url, "is_carousel_item":"true", "access_token":token
+              })
+              cid = child.get("id")
+              if not cid:
+                  raise RuntimeError(f"Meta returned no container ID for image {i}")
+              child_ids.append(cid)
+              print(f"Created carousel item {i}/4")
+          for cid in child_ids:
+              wait_ready(cid)
+
+          parent = api("POST", f"{ig}/media", {
+              "media_type":"CAROUSEL", "children":",".join(child_ids),
+              "caption":caption, "access_token":token
+          })
+          parent_id = parent.get("id")
+          if not parent_id:
+              raise RuntimeError("Meta returned no carousel container ID")
+          wait_ready(parent_id)
+
+          published = api("POST", f"{ig}/media_publish", {
+              "creation_id":parent_id, "access_token":token
+          })
+          media_id = published.get("id")
+          if not media_id:
+              raise RuntimeError("Meta did not return a published media ID")
+          print(f"SUCCESS: Instagram carousel published. Media ID: {media_id}")
+          PY
