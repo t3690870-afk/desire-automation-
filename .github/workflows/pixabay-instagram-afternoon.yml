@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   publish:
-    if: \${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'schedule' }}
+    if: ${{ github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event == 'schedule' }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -29,8 +29,8 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: pixabay-fashion-model-images
-          run-id: \${{ github.event.workflow_run.id }}
-          github-token: \${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
           path: pixabay-fashion-collection
 
       - name: Install image dependencies
@@ -40,7 +40,7 @@ jobs:
 
       - name: Prepare separate afternoon carousel
         env:
-          GITHUB_REPOSITORY: \${{ github.repository }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: python instagram-publisher/prepare_pixabay_post.py
 
       - name: Commit Pixabay images and queued post
@@ -53,9 +53,9 @@ jobs:
 
       - name: Publish four-photo Instagram carousel
         env:
-          META_IG_USER_ID: \${{ secrets.META_IG_USER_ID }}
-          META_ACCESS_TOKEN: \${{ secrets.META_ACCESS_TOKEN }}
-          GITHUB_REPOSITORY: \${{ github.repository }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           POST_DATE="$(TZ=Asia/Kolkata date +%F)"
           python instagram-publisher/publish_feed.py --date "$POST_DATE" --post-id "$POST_DATE-03"
