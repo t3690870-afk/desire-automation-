@@ -28,6 +28,83 @@
       "sources": [],
       "instagram_media_id": "17898064422437693",
       "published_at": "2026-12-08T02:38:27.332396+00:00"
+    },
+    {
+      "id": "2026-12-08-03",
+      "slot": "afternoon-pixabay",
+      "status": "queued",
+      "topic": "pixabay-fashion-collection",
+      "language": "te",
+      "title": "ఈరోజు ఫ్యాషన్ కలెక్షన్ ✨",
+      "description": "నాలుగు అందమైన ఫ్యాషన్ లుక్స్ — మీకు నచ్చిన ఫోటో ఏది?",
+      "call_to_action": "మీ ఫేవరెట్ ఫోటో నంబర్ కామెంట్ చేయండి ❤️",
+      "hashtags": [
+        "#TeluguInstagram",
+        "#IndianFashion",
+        "#FashionInspiration",
+        "#Style",
+        "#Fashion"
+      ],
+      "image_urls": [
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-08/03-01.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-08/03-02.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-08/03-03.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-08/03-04.jpg"
+      ],
+      "alt_text": "Pixabay నుంచి సేకరించిన నాలుగు ఫ్యాషన్ ఫోటోలతో కూడిన కారౌసెల్.",
+      "is_factual": false,
+      "sources": [
+        "Claudio_Scott: https://pixabay.com/photos/woman-model-portrait-blonde-makeup-2363819/",
+        "JerzyGórecki: https://pixabay.com/photos/woman-model-portrait-pose-style-3584435/",
+        "504497: https://pixabay.com/photos/woman-makeup-girl-female-pose-487067/",
+        "Eriscolors: https://pixabay.com/photos/woman-model-portrait-pose-style-6496881/"
+      ],
+      "image_credits": [
+        {
+          "file": "fashion-model-01.jpg",
+          "pixabay_id": 2363819,
+          "creator": "Claudio_Scott",
+          "source_page": "https://pixabay.com/photos/woman-model-portrait-blonde-makeup-2363819/",
+          "tags": "woman, model, portrait, blonde, makeup, cosmetics, modeling, pose, posing, young woman, female, fashion, style, stylish woman, girl, face, woman, woman, woman, model, blonde, makeup, makeup, makeup, makeup, makeup, cosmetics, girl, face, face",
+          "width": 2848,
+          "height": 4272,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 203840
+        },
+        {
+          "file": "fashion-model-02.jpg",
+          "pixabay_id": 3584435,
+          "creator": "JerzyGórecki",
+          "source_page": "https://pixabay.com/photos/woman-model-portrait-pose-style-3584435/",
+          "tags": "woman, model, portrait, pose, style, fashion, posing, young woman, girl, modeling, female, woman portrait, woman, woman, woman, woman, woman, model, portrait, portrait",
+          "width": 2203,
+          "height": 3113,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 310331
+        },
+        {
+          "file": "fashion-model-03.jpg",
+          "pixabay_id": 487067,
+          "creator": "504497",
+          "source_page": "https://pixabay.com/photos/woman-makeup-girl-female-pose-487067/",
+          "tags": "woman, makeup, girl, female, pose, model, portrait, caucasian, beauty, glamour, fashion, woman, makeup, girl, girl, girl, girl, girl, model, model, model, beauty, beauty, beauty",
+          "width": 1536,
+          "height": 2048,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 270849
+        },
+        {
+          "file": "fashion-model-04.jpg",
+          "pixabay_id": 6496881,
+          "creator": "Eriscolors",
+          "source_page": "https://pixabay.com/photos/woman-model-portrait-pose-style-6496881/",
+          "tags": "woman, model, portrait, pose, style, fashion, posing, young woman, girl, modeling, female, woman portrait, studio, photoshoot, model, model, model, portrait, fashion, fashion, fashion, fashion, fashion, photoshoot",
+          "width": 4000,
+          "height": 6000,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 147942
+        }
+      ]
     }
   ]
 }
