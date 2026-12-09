@@ -32,7 +32,7 @@
     {
       "id": "2026-12-09-03",
       "slot": "afternoon-pixabay",
-      "status": "children_ready",
+      "status": "carousel_ready",
       "topic": "pixabay-fashion-collection",
       "language": "te",
       "title": "ఈరోజు ఫ్యాషన్ కలెక్షన్ ✨",
@@ -110,7 +110,8 @@
         "18050850593684537",
         "18050850623684537",
         "18050850659684537"
-      ]
+      ],
+      "carousel_container_id": "18050850713684537"
     }
   ]
 }
