@@ -111,7 +111,7 @@
     {
       "id": "2026-12-09-02",
       "slot": "evening",
-      "status": "children_ready",
+      "status": "carousel_ready",
       "topic": "indian-sleeveless-blouse-fashion",
       "language": "te",
       "title": "సాయంత్రపు వెలుగులో నాలుగు అందమైన స్టైల్స్ ✨",
@@ -138,7 +138,8 @@
         "18050910395684537",
         "18050910428684537",
         "18050910509684537"
-      ]
+      ],
+      "carousel_container_id": "18050910563684537"
     }
   ]
 }
