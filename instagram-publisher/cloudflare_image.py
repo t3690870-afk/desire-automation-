@@ -9,6 +9,7 @@ import argparse
 import base64
 import json
 import os
+import random
 import sys
 import uuid
 from io import BytesIO
@@ -39,12 +40,52 @@ DEFAULT_PROMPT = (
     "body-part close-ups, no text, no logos, no watermarks, no borders, no collage."
 )
 
-POSE_VARIATIONS = (
-    "Variation 1: a distinct adult Indian woman standing in a relaxed three-quarter pose near a bright home window, wearing a deep jewel-tone saree with a matching sleeveless blouse.",
-    "Variation 2: a different adult Indian woman seated naturally on a traditional wooden chair, wearing a pastel saree with a coordinated sleeveless blouse; a different face and hairstyle.",
-    "Variation 3: a different adult Indian woman gently smiling on a home veranda, wearing a richly colored saree with a contrasting sleeveless blouse and neatly arranged pleats.",
-    "Variation 4: a different adult Indian woman standing beside flowering plants in a courtyard, wearing a fresh saree color and a perfectly matching sleeveless blouse; clearly distinct from the other three."
+SAREE_COLORS = ("royal blue", "emerald green", "wine red", "mustard yellow", "magenta pink", "teal", "lavender", "ivory and gold", "coral", "deep purple", "peacock green", "rose pink")
+POSES = (
+    "standing in a relaxed three-quarter pose",
+    "seated naturally on a carved wooden chair",
+    "walking slowly through a garden path",
+    "looking back over her shoulder with a gentle smile",
+    "standing near a sunlit window, one hand lightly arranging the saree pleats",
+    "sitting on a veranda bench, looking towards the camera",
+    "standing beside flowering plants in a courtyard",
+    "walking across a traditional home veranda"
 )
+BACKGROUNDS = (
+    "a bright modern Indian home with warm daylight",
+    "a leafy courtyard with flowering plants",
+    "a traditional veranda with wooden details",
+    "a quiet garden path in soft morning light",
+    "a tasteful indoor room with an elegant window",
+    "an airy balcony with greenery in the background"
+)
+BLOUSES = (
+    "a coordinated fully opaque sleeveless blouse",
+    "a matching short-sleeved blouse with a tasteful neckline",
+    "a contrasting fully opaque blouse with neat tailored details",
+    "a classic matching blouse with elbow-length sleeves"
+)
+HAIR = ("long loose waves", "a neat low bun with a few soft strands", "a simple braid", "shoulder-length softly curled hair", "a half-up hairstyle")
+
+def make_variations(seed: str) -> list[str]:
+    rng = random.Random(seed)
+    colors = rng.sample(SAREE_COLORS, 4)
+    poses = rng.sample(POSES, 4)
+    backgrounds = rng.sample(BACKGROUNDS, 4)
+    blouses = rng.sample(BLOUSES, 4)
+    hair = rng.sample(HAIR, 4)
+    return [
+        (
+            f"Unique look {i}: show a clearly different beautiful adult Indian woman, "
+            f"wearing a {colors[i-1]} traditional saree and {blouses[i-1]}. "
+            f"She is {poses[i-1]}, with {hair[i-1]}, in {backgrounds[i-1]}. "
+            "Use a different face, facial features, hairstyle, body angle and framing "
+            "from every other image in this set. Full or three-quarter length editorial "
+            "fashion photograph, natural confident expression, realistic fabric texture, "
+            "soft natural light. No close-up portrait, no repeated model, no text or watermark."
+        )
+        for i in range(1, 5)
+    ]
 
 
 def cloudflare_generate(prompt: str, account_id: str, token: str) -> bytes:
@@ -136,8 +177,10 @@ def main() -> int:
     if len(base_prompt) < 20:
         raise RuntimeError("Prompt must contain at least 20 characters.")
     print(f"Image model: {MODEL}")
-    print("Generating four distinct everyday fashion photos with Cloudflare Workers AI...")
-    for index, variation in enumerate(POSE_VARIATIONS, start=1):
+    run_seed = "-".join((os.getenv("GITHUB_RUN_ID", ""), os.getenv("GITHUB_RUN_ATTEMPT", ""), os.getenv("GITHUB_WORKFLOW", "")))
+    variations = make_variations(run_seed or str(uuid.uuid4()))
+    print("Generating four varied Indian saree fashion photos with different colours, adult models, poses and backgrounds...")
+    for index, variation in enumerate(variations, start=1):
         print(f"Generating distinct look {index}/4...")
         image_bytes = cloudflare_generate(f"{base_prompt} {variation}", account_id, token)
         save_variants(image_bytes, Path(args.output_dir), f"look-{index}")
