@@ -1,14 +1,10 @@
 #!/usr/bin/env python3
-"""Manual, small-batch Pixabay fashion image collector.
-
-Makes one Pixabay search request, reuses its cached response for 24 hours,
-and downloads at most four distinct portrait photos per manual run.
-"""
+"""Collect four new Indian saree-fashion photos from Pixabay without reusing prior posts."""
 import json
 import os
 import pathlib
+import random
 import sys
-import time
 import urllib.parse
 import urllib.request
 
@@ -18,58 +14,75 @@ if not API_KEY:
 
 OUT = pathlib.Path("pixabay-fashion-collection")
 OUT.mkdir(parents=True, exist_ok=True)
-CACHE = pathlib.Path(".pixabay-cache/glamour-search-v2.json")
-CACHE.parent.mkdir(parents=True, exist_ok=True)
-QUERY = "adult glamour portrait sensual editorial"
-HEADERS = {"User-Agent": "PixabayFashionCollector/1.0 (GitHub Actions)"}
+HEADERS = {"User-Agent": "PixabayFashionCollector/2.0 (GitHub Actions)"}
+QUERIES = (
+    "indian saree woman fashion",
+    "silk saree traditional woman",
+    "indian woman saree portrait",
+    "saree fashion full length",
+    "indian ethnic wear woman",
+)
+POSTS_DIR = pathlib.Path("posts")
+
 
 def fetch_json(url):
     req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=30) as response:
         return json.loads(response.read().decode("utf-8"))
 
-data = None
-if CACHE.exists():
-    try:
-        cached = json.loads(CACHE.read_text(encoding="utf-8"))
-        if time.time() - cached.get("saved_at", 0) < 24 * 60 * 60:
-            data = cached.get("response")
-            print("Using cached Pixabay search results (within 24 hours).")
-    except (ValueError, OSError):
-        data = None
 
-if data is None:
+def previously_used_ids():
+    used = set()
+    if not POSTS_DIR.exists():
+        return used
+    for manifest_path in POSTS_DIR.glob("*.json"):
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for post in manifest.get("posts", []):
+            for credit in post.get("image_credits", []):
+                image_id = credit.get("pixabay_id")
+                if image_id is not None:
+                    used.add(str(image_id))
+    return used
+
+
+used_ids = previously_used_ids()
+print(f"Found {len(used_ids)} Pixabay image IDs already used in published/queued post history.")
+candidates = {}
+for query in QUERIES:
     params = urllib.parse.urlencode({
         "key": API_KEY,
-        "q": QUERY,
+        "q": query,
         "image_type": "photo",
         "category": "people",
         "orientation": "vertical",
         "safesearch": "true",
-        "order": "popular",
         "per_page": 50,
     })
     data = fetch_json("https://pixabay.com/api/?" + params)
-    CACHE.write_text(json.dumps({"saved_at": time.time(), "response": data}),
-                     encoding="utf-8")
+    for hit in data.get("hits", []):
+        image_id = hit.get("id")
+        image_url = hit.get("largeImageURL") or hit.get("webformatURL")
+        width, height = hit.get("imageWidth", 0), hit.get("imageHeight", 0)
+        if not image_id or not image_url or height <= width:
+            continue
+        if str(image_id) in used_ids:
+            continue
+        candidates[str(image_id)] = hit
+    print(f"Search '{query}' produced {len(candidates)} unused portrait candidates so far.")
 
-hits = data.get("hits", [])
-chosen = []
-seen = set()
-for hit in hits:
-    image_url = hit.get("largeImageURL") or hit.get("webformatURL")
-    if not image_url or hit.get("id") in seen:
-        continue
-    width, height = hit.get("imageWidth", 0), hit.get("imageHeight", 0)
-    if height <= width:
-        continue
-    seen.add(hit.get("id"))
-    chosen.append(hit)
-    if len(chosen) == 4:
-        break
-
+run_seed = os.getenv("GITHUB_RUN_ID") or os.getenv("GITHUB_RUN_NUMBER") or "manual"
+rng = random.Random(run_seed)
+pool = list(candidates.values())
+rng.shuffle(pool)
+chosen = pool[:4]
 if len(chosen) < 4:
-    sys.exit(f"Pixabay returned only {len(chosen)} suitable portrait photos; no incomplete set uploaded.")
+    sys.exit(
+        f"Only {len(chosen)} never-before-used Indian fashion portrait photos were found. "
+        "Refusing to reuse old photos or publish an incomplete carousel."
+    )
 
 manifest = []
 for index, hit in enumerate(chosen, 1):
@@ -97,6 +110,6 @@ for index, hit in enumerate(chosen, 1):
     })
 
 (OUT / "sources.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-print(f"Downloaded {len(manifest)} distinct portrait photos to {OUT}/")
+print(f"Downloaded {len(manifest)} fresh Indian fashion photos to {OUT}/")
 for item in manifest:
-    print(f"- {item['file']}: Pixabay creator {item['creator']} | {item['source_page']}")
+    print(f"- {item['file']}: Pixabay ID {item['pixabay_id']} | {item['creator']} | {item['source_page']}")
