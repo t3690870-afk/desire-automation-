@@ -28,6 +28,83 @@
       "sources": [],
       "instagram_media_id": "18047658242648195",
       "published_at": "2026-12-10T03:18:40.595020+00:00"
+    },
+    {
+      "id": "2026-12-10-03",
+      "slot": "afternoon-pixabay",
+      "status": "queued",
+      "topic": "pixabay-fashion-collection",
+      "language": "te",
+      "title": "ఈరోజు ఫ్యాషన్ కలెక్షన్ ✨",
+      "description": "నాలుగు అందమైన ఫ్యాషన్ లుక్స్ — మీకు నచ్చిన ఫోటో ఏది?",
+      "call_to_action": "మీ ఫేవరెట్ ఫోటో నంబర్ కామెంట్ చేయండి ❤️",
+      "hashtags": [
+        "#TeluguInstagram",
+        "#IndianFashion",
+        "#FashionInspiration",
+        "#Style",
+        "#Fashion"
+      ],
+      "image_urls": [
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-10/03-01.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-10/03-02.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-10/03-03.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-10/03-04.jpg"
+      ],
+      "alt_text": "Pixabay నుంచి సేకరించిన నాలుగు ఫ్యాషన్ ఫోటోలతో కూడిన కారౌసెల్.",
+      "is_factual": false,
+      "sources": [
+        "Sahajeet_Photography: https://pixabay.com/photos/woman-model-saree-fashion-indian-5507541/",
+        "Unnatisilks: https://pixabay.com/photos/saree-fashion-silk-dress-woman-360376/",
+        "u_sawzrfp7ni: https://pixabay.com/photos/traditional-culture-woman-india-10537609/",
+        "Unnatisilks: https://pixabay.com/photos/saree-indian-ethnic-clothing-720712/"
+      ],
+      "image_credits": [
+        {
+          "file": "fashion-model-01.jpg",
+          "pixabay_id": 5507541,
+          "creator": "Sahajeet_Photography",
+          "source_page": "https://pixabay.com/photos/woman-model-saree-fashion-indian-5507541/",
+          "tags": "woman, model, saree, fashion, indian, clothing, dress, cotton, silk, female, luxury, hindu, sari, saree, saree, saree, saree, saree, sari",
+          "width": 4000,
+          "height": 6000,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 519591
+        },
+        {
+          "file": "fashion-model-02.jpg",
+          "pixabay_id": 360376,
+          "creator": "Unnatisilks",
+          "source_page": "https://pixabay.com/photos/saree-fashion-silk-dress-woman-360376/",
+          "tags": "saree, fashion, silk, dress, woman, model, clothing, indian, cotton, sari, black, saree, saree, saree, saree, saree, sari",
+          "width": 2400,
+          "height": 3600,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 151918
+        },
+        {
+          "file": "fashion-model-03.jpg",
+          "pixabay_id": 10537609,
+          "creator": "u_sawzrfp7ni",
+          "source_page": "https://pixabay.com/photos/traditional-culture-woman-india-10537609/",
+          "tags": "traditional, culture, woman, india, traditional clothing, bangles, portrait, traditional jewelry, lifestyle, person, friend, indian, woman with plate on head, embroidery, traditional fashion, headband, middle-aged woman, scarves, beautifully dressed, striking outfit, Ahore, India, Rajasthan",
+          "width": 4000,
+          "height": 6000,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 162105
+        },
+        {
+          "file": "fashion-model-04.jpg",
+          "pixabay_id": 720712,
+          "creator": "Unnatisilks",
+          "source_page": "https://pixabay.com/photos/saree-indian-ethnic-clothing-720712/",
+          "tags": "saree, indian, ethnic, clothing, fashion, silk, dress, woman, model, cotton, sari, khaki, orange, beauty, women fashion, designer, handloom cotton, traditional sarees, hand painted, fancy, summer cotton, exclusive, latest cotton, saree, saree, saree, saree, saree, sari",
+          "width": 2400,
+          "height": 3600,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 275761
+        }
+      ]
     }
   ]
 }
