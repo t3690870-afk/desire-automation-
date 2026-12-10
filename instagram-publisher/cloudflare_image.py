@@ -120,7 +120,14 @@ def make_variations(seed: str) -> list[str]:
 def difference_hash(image_bytes: bytes) -> int:
     """Compact perceptual fingerprint used to reject visually repeated images."""
     with Image.open(BytesIO(image_bytes)) as image:
-        gray = image.convert("L").resize((9, 8), Image.Resampling.LANCZOS)
+        # Compare the same 4:5 Feed crop that is actually published.
+        feed_view = ImageOps.fit(
+            image.convert("RGB"),
+            (1080, 1350),
+            method=Image.Resampling.LANCZOS,
+            centering=(0.5, 0.48),
+        )
+        gray = feed_view.convert("L").resize((9, 8), Image.Resampling.LANCZOS)
         pixels = list(gray.getdata())
     value = 0
     bit = 0
