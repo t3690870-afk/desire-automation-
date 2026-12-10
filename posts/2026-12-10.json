@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-10",
+  "posts": [
+    {
+      "id": "2026-12-10-01",
+      "slot": "morning",
+      "status": "queued",
+      "topic": "indian-sleeveless-blouse-fashion",
+      "language": "te",
+      "title": "ఉదయపు వెలుగులో నాలుగు అందమైన లుక్స్ 🌸",
+      "description": "సహజమైన అందం, సింపుల్ స్టైల్, ఆత్మవిశ్వాసం — ఈ నాలుగు ఫోటోల్లో మీకు నచ్చిన లుక్ ఏది?",
+      "call_to_action": "మీ ఫేవరెట్ ఫోటో నంబర్ కామెంట్ చేయండి ❤️",
+      "hashtags": [
+        "#TeluguInstagram",
+        "#IndianFashion",
+        "#SleevelessBlouse",
+        "#NaturalBeauty",
+        "#IndianStyle"
+      ],
+      "image_urls": [
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-10/01-01.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-10/01-02.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-10/01-03.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-10/01-04.jpg"
+      ],
+      "alt_text": "నాలుగు వేర్వేరు సహజమైన స్లీవ్‌లెస్ బ్లౌజ్ ఫ్యాషన్ ఫోటోలు; ప్రతి చిత్రంలో వయోజన భారతీయ మహిళ.",
+      "is_factual": false,
+      "sources": []
+    }
+  ]
+}
