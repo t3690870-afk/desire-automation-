@@ -74,18 +74,86 @@ def make_variations(seed: str) -> list[str]:
     backgrounds = rng.sample(BACKGROUNDS, 4)
     blouses = rng.sample(BLOUSES, 4)
     hair = rng.sample(HAIR, 4)
+    appearances = rng.sample((
+        "oval face, expressive eyes, long wavy hair",
+        "round face, bright smile, neat braid",
+        "heart-shaped face, soft curls, low bun",
+        "angular face, shoulder-length hair, confident expression",
+        "soft features, side-parted hair, half-up hairstyle",
+        "distinctive natural features, long straight hair"
+    ), 4)
+    fabrics = rng.sample((
+        "lightweight chiffon with a graceful flowing drape",
+        "rich silk with a subtle traditional border",
+        "soft cotton with a crisp everyday drape",
+        "textured georgette with fine pleats",
+        "elegant organza with a delicate woven edge"
+    ), 4)
+    framing = rng.sample((
+        "full-length vertical composition from a slightly low camera angle",
+        "three-quarter body composition from eye level",
+        "wide environmental portrait with the setting clearly visible",
+        "candid mid-step composition with natural movement"
+    ), 4)
+    lighting = rng.sample((
+        "warm early-morning window light",
+        "soft open-shade daylight",
+        "late-afternoon golden light",
+        "bright diffused courtyard daylight"
+    ), 4)
     return [
         (
-            f"Unique look {i}: show a clearly different beautiful adult Indian woman, "
-            f"wearing a {colors[i-1]} traditional saree and {blouses[i-1]}. "
-            f"She is {poses[i-1]}, with {hair[i-1]}, in {backgrounds[i-1]}. "
-            "Use a different face, facial features, hairstyle, body angle and framing "
-            "from every other image in this set. Full or three-quarter length editorial "
-            "fashion photograph, natural confident expression, realistic fabric texture, "
-            "soft natural light. No close-up portrait, no repeated model, no text or watermark."
+            f"Unique look {i}: create a noticeably different clearly adult Indian woman "
+            f"with {appearances[i-1]}, wearing a {colors[i-1]} saree made of "
+            f"{fabrics[i-1]} and {blouses[i-1]}. She is {poses[i-1]} in "
+            f"{backgrounds[i-1]}. Camera: {framing[i-1]}. Lighting: {lighting[i-1]}. "
+            "Change the woman's facial structure, hairstyle, pose, saree silhouette, "
+            "camera distance and scene composition from the other images. "
+            "Show a natural confident expression, realistic fabric folds and believable "
+            "photography. One subject only, full or three-quarter length. "
+            "No close-up portrait, no repeated model, no text or watermark."
         )
-        for i in range(1, 5)
+        for i in range(4)
     ]
+
+
+def difference_hash(image_bytes: bytes) -> int:
+    """Compact perceptual fingerprint used to reject visually repeated images."""
+    with Image.open(BytesIO(image_bytes)) as image:
+        gray = image.convert("L").resize((9, 8), Image.Resampling.LANCZOS)
+        pixels = list(gray.getdata())
+    value = 0
+    bit = 0
+    for y in range(8):
+        for x in range(8):
+            if pixels[y * 9 + x] > pixels[y * 9 + x + 1]:
+                value |= 1 << bit
+            bit += 1
+    return value
+
+
+def load_previous_image_hashes() -> list[tuple[str, int]]:
+    """Read committed feed images so today's generation can avoid old looks."""
+    root = Path(__file__).resolve().parents[1] / "posts" / "images"
+    previous: list[tuple[str, int]] = []
+    if root.exists():
+        for path in sorted(root.rglob("*.jpg")):
+            try:
+                previous.append((str(path.relative_to(root)), difference_hash(path.read_bytes())))
+            except Exception as exc:
+                print(f"Skipping unreadable history image {path.name}: {exc}")
+    print(f"Loaded {len(previous)} historical image fingerprints for duplicate checking.")
+    return previous
+
+
+def closest_duplicate(candidate_hash: int, known: list[tuple[str, int]], threshold: int = 5) -> tuple[str, int] | None:
+    """Return the closest prior image when perceptual distance is too small."""
+    best: tuple[str, int] | None = None
+    for name, known_hash in known:
+        distance = (candidate_hash ^ known_hash).bit_count()
+        if best is None or distance < best[1]:
+            best = (name, distance)
+    return best if best is not None and best[1] <= threshold else None
 
 
 def cloudflare_generate(prompt: str, account_id: str, token: str) -> bytes:
@@ -179,11 +247,37 @@ def main() -> int:
     print(f"Image model: {MODEL}")
     run_seed = "-".join((os.getenv("GITHUB_RUN_ID", ""), os.getenv("GITHUB_RUN_ATTEMPT", ""), os.getenv("GITHUB_WORKFLOW", "")))
     variations = make_variations(run_seed or str(uuid.uuid4()))
-    print("Generating four varied Indian saree fashion photos with different colours, adult models, poses and backgrounds...")
+    print("Generating four varied Indian saree fashion photos with historical duplicate protection...")
+    known_hashes = load_previous_image_hashes()
     for index, variation in enumerate(variations, start=1):
-        print(f"Generating distinct look {index}/4...")
-        image_bytes = cloudflare_generate(f"{base_prompt} {variation}", account_id, token)
-        save_variants(image_bytes, Path(args.output_dir), f"look-{index}")
+        accepted = False
+        for attempt in range(1, 5):
+            print(f"Generating distinct look {index}/4 (attempt {attempt}/4)...")
+            retry_detail = "" if attempt == 1 else (
+                f" Retry variation {attempt}: use a substantially different adult woman's "
+                "face, saree fabric and colour, pose, camera viewpoint and background; "
+                "do not imitate any earlier image."
+            )
+            image_bytes = cloudflare_generate(
+                f"{base_prompt} {variation} {retry_detail}", account_id, token
+            )
+            candidate_hash = difference_hash(image_bytes)
+            duplicate = closest_duplicate(candidate_hash, known_hashes)
+            if duplicate:
+                print(
+                    f"Rejected look {index}: too similar to historical image "
+                    f"{duplicate[0]} (dHash distance {duplicate[1]})."
+                )
+                continue
+            known_hashes.append((f"current-run-look-{index}", candidate_hash))
+            save_variants(image_bytes, Path(args.output_dir), f"look-{index}")
+            accepted = True
+            break
+        if not accepted:
+            raise RuntimeError(
+                f"Could not generate a sufficiently different image for look {index} "
+                "after four attempts. No carousel will be prepared."
+            )
     print("Generation test completed: four distinct photos, each with Feed and Story crops. No Instagram post or story was published.")
     return 0
 
