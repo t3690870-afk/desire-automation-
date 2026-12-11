@@ -28,6 +28,83 @@
       "sources": [],
       "instagram_media_id": "18055434545819973",
       "published_at": "2026-12-11T03:14:38.432847+00:00"
+    },
+    {
+      "id": "2026-12-11-03",
+      "slot": "afternoon-pixabay",
+      "status": "queued",
+      "topic": "pixabay-fashion-collection",
+      "language": "te",
+      "title": "ఈరోజు ఫ్యాషన్ కలెక్షన్ ✨",
+      "description": "నాలుగు అందమైన ఫ్యాషన్ లుక్స్ — మీకు నచ్చిన ఫోటో ఏది?",
+      "call_to_action": "మీ ఫేవరెట్ ఫోటో నంబర్ కామెంట్ చేయండి ❤️",
+      "hashtags": [
+        "#TeluguInstagram",
+        "#IndianFashion",
+        "#FashionInspiration",
+        "#Style",
+        "#Fashion"
+      ],
+      "image_urls": [
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-11/03-01.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-11/03-02.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-11/03-03.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-11/03-04.jpg"
+      ],
+      "alt_text": "Pixabay నుంచి సేకరించిన నాలుగు ఫ్యాషన్ ఫోటోలతో కూడిన కారౌసెల్.",
+      "is_factual": false,
+      "sources": [
+        "ganaonbhojpuri: https://pixabay.com/photos/woman-model-actress-style-make-up-8298204/",
+        "tejoofashions: https://pixabay.com/photos/woman-fashion-lehenga-lady-female-8096424/",
+        "Sunriseforever: https://pixabay.com/photos/woman-singer-microphone-red-hat-10570107/",
+        "OlcayErtem: https://pixabay.com/photos/kid-fashion-baby-girl-child-6620283/"
+      ],
+      "image_credits": [
+        {
+          "file": "fashion-model-01.jpg",
+          "pixabay_id": 8298204,
+          "creator": "ganaonbhojpuri",
+          "source_page": "https://pixabay.com/photos/woman-model-actress-style-make-up-8298204/",
+          "tags": "woman, model, actress, style, make up, indian",
+          "width": 4480,
+          "height": 6720,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 206638
+        },
+        {
+          "file": "fashion-model-02.jpg",
+          "pixabay_id": 8096424,
+          "creator": "tejoofashions",
+          "source_page": "https://pixabay.com/photos/woman-fashion-lehenga-lady-female-8096424/",
+          "tags": "woman, fashion, lehenga, lady, female, gown, traditional, formal, stylish, model, portrait, lehenga, lehenga, lehenga, lehenga, lehenga",
+          "width": 2000,
+          "height": 3000,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 434170
+        },
+        {
+          "file": "fashion-model-03.jpg",
+          "pixabay_id": 10570107,
+          "creator": "Sunriseforever",
+          "source_page": "https://pixabay.com/photos/woman-singer-microphone-red-hat-10570107/",
+          "tags": "woman, singer, microphone, red hat, femme fatale, sequins, red gloves, singing, stage, posing, fashion, entertainment, performance, passion, style",
+          "width": 2003,
+          "height": 3000,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 246984
+        },
+        {
+          "file": "fashion-model-04.jpg",
+          "pixabay_id": 6620283,
+          "creator": "OlcayErtem",
+          "source_page": "https://pixabay.com/photos/kid-fashion-baby-girl-child-6620283/",
+          "tags": "kid, fashion, baby, girl, child, portrait, pose, model, kid, fashion, baby, baby, baby, baby, baby, girl, child, child, child, model",
+          "width": 3648,
+          "height": 5472,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 306021
+        }
+      ]
     }
   ]
 }
