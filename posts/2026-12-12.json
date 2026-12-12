@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-12",
+  "posts": [
+    {
+      "id": "2026-12-12-03",
+      "slot": "afternoon-pixabay",
+      "status": "queued",
+      "topic": "pixabay-fashion-collection",
+      "language": "te",
+      "title": "ఈరోజు ఫ్యాషన్ కలెక్షన్ ✨",
+      "description": "నాలుగు అందమైన ఫ్యాషన్ లుక్స్ — మీకు నచ్చిన ఫోటో ఏది?",
+      "call_to_action": "మీ ఫేవరెట్ ఫోటో నంబర్ కామెంట్ చేయండి ❤️",
+      "hashtags": [
+        "#TeluguInstagram",
+        "#IndianFashion",
+        "#FashionInspiration",
+        "#Style",
+        "#Fashion"
+      ],
+      "image_urls": [
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-12/03-01.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-12/03-02.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-12/03-03.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-12/03-04.jpg"
+      ],
+      "alt_text": "Pixabay నుంచి సేకరించిన నాలుగు ఫ్యాషన్ ఫోటోలతో కూడిన కారౌసెల్.",
+      "is_factual": false,
+      "sources": [
+        "MDFahimChowdhury: https://pixabay.com/photos/woman-indian-model-makeup-5977924/",
+        "olaszkolda: https://pixabay.com/photos/fashion-pink-fashion-model-cabinet-10318926/",
+        "Das_Ashim: https://pixabay.com/photos/woman-beauty-model-pose-portrait-6845263/",
+        "em0rix: https://pixabay.com/photos/woman-summer-dress-nature-lawn-10368587/"
+      ],
+      "image_credits": [
+        {
+          "file": "fashion-model-01.jpg",
+          "pixabay_id": 5977924,
+          "creator": "MDFahimChowdhury",
+          "source_page": "https://pixabay.com/photos/woman-indian-model-makeup-5977924/",
+          "tags": "woman, indian, model, makeup, cosmetics, indian woman, fashion, indian fashion, style, red dress, portrait, indian model, jewelry, accessories, accessorize, cosmetics, indian woman, indian woman, indian woman, indian woman, indian woman, indian model, indian model, indian model, indian model, indian model",
+          "width": 3456,
+          "height": 5184,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 294748
+        },
+        {
+          "file": "fashion-model-02.jpg",
+          "pixabay_id": 10318926,
+          "creator": "olaszkolda",
+          "source_page": "https://pixabay.com/photos/fashion-pink-fashion-model-cabinet-10318926/",
+          "tags": "fashion, pink, fashion model, cabinet, sneakers, bending, sports shoes, circles, hairstyle, pink interior, young woman, braided hairstyle, sport fashion, youth, puffer jacket, long hair, stylish look, posing, shoulder, youth fashion",
+          "width": 4480,
+          "height": 6272,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 174908
+        },
+        {
+          "file": "fashion-model-03.jpg",
+          "pixabay_id": 6845263,
+          "creator": "Das_Ashim",
+          "source_page": "https://pixabay.com/photos/woman-beauty-model-pose-portrait-6845263/",
+          "tags": "woman, beauty, model, pose, portrait, female, girl, woman, woman, model, model, model, model, girl, girl, girl, girl, girl",
+          "width": 4000,
+          "height": 6000,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 272549
+        },
+        {
+          "file": "fashion-model-04.jpg",
+          "pixabay_id": 10368587,
+          "creator": "em0rix",
+          "source_page": "https://pixabay.com/photos/woman-summer-dress-nature-lawn-10368587/",
+          "tags": "woman, summer dress, nature, lawn, smiling, spring, summer, outdoors, pleasant, leisure, green, natural, happiness, dance, flowy skirt, summer day, feminine, joy, wildlife, adventure",
+          "width": 5504,
+          "height": 8256,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 121418
+        }
+      ]
+    }
+  ]
+}
