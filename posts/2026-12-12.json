@@ -4,7 +4,7 @@
     {
       "id": "2026-12-12-03",
       "slot": "afternoon-pixabay",
-      "status": "publishing",
+      "status": "published",
       "topic": "pixabay-fashion-collection",
       "language": "te",
       "title": "ఈరోజు ఫ్యాషన్ కలెక్షన్ ✨",
@@ -77,13 +77,8 @@
           "bytes": 121418
         }
       ],
-      "child_container_ids": [
-        "18051533159684537",
-        "18051533192684537",
-        "18051533222684537",
-        "18051533258684537"
-      ],
-      "carousel_container_id": "18051533309684537"
+      "instagram_media_id": "17909547063354210",
+      "published_at": "2026-12-12T09:00:25.465819+00:00"
     }
   ]
 }
