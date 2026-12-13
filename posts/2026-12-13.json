@@ -32,7 +32,7 @@
     {
       "id": "2026-12-13-03",
       "slot": "afternoon-pixabay",
-      "status": "queued",
+      "status": "children_ready",
       "topic": "pixabay-fashion-collection",
       "language": "te",
       "title": "ఈరోజు ఫ్యాషన్ కలెక్షన్ ✨",
@@ -104,6 +104,12 @@
           "license": "Pixabay Content License; check restrictions before reuse",
           "bytes": 127817
         }
+      ],
+      "child_container_ids": [
+        "18051784106684537",
+        "18051784127684537",
+        "18051784163684537",
+        "18051784199684537"
       ]
     }
   ]
