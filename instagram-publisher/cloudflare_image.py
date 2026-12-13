@@ -24,20 +24,23 @@ API_ROOT = "https://api.cloudflare.com/client/v4/accounts"
 MAX_RESPONSE_BYTES = 30 * 1024 * 1024
 
 DEFAULT_PROMPT = (
-    "Create a natural, photorealistic everyday Indian saree fashion photograph of one "
-    "clearly adult 25-year-old Indian woman. She has a beautiful natural face, "
-    "realistic and proportionate body shape, and an elegant, confident presence. "
-    "She wears a beautifully draped traditional saree with neat pleats and a perfectly "
-    "matching, fully opaque sleeveless blouse with a stylish, secure fit. The blouse has a tasteful neckline "
-    "and comfortable, modest fashion coverage. Show the saree drape and blouse clearly "
-    "in a flattering three-quarter or full-length composition. Use a graceful, relaxed "
-    "pose, a natural home or courtyard setting, soft daylight, subtle realistic skin "
-    "texture, and an authentic phone-camera photography feel rather than a glossy "
-    "studio or fashion-model look. Each image must show a different adult woman's "
-    "face, hairstyle, saree color, blouse design, pose, and ordinary Indian home "
-    "background. Attractive, graceful, tasteful, fully clothed traditional fashion "
-    "photography. No nudity, no transparent fabric, no exposed intimate areas, no "
-    "body-part close-ups, no text, no logos, no watermarks, no borders, no collage."
+    "Create a photorealistic Indian adult glamour-fashion photograph featuring one "
+    "clearly adult fictional woman aged 25 or older. She has a naturally curvy, "
+    "believable figure, an expressive face, realistic skin texture and confident "
+    "feminine presence. She wears a beautifully draped saree with a fitted, supportive, "
+    "fully opaque blouse. Prioritize a flattering deep or sweetheart neckline that "
+    "visibly accentuates cleavage while keeping the breasts completely covered, and "
+    "a saree drape styled below the waist so the bare midriff and navel are clearly "
+    "visible. These two fashion details are important in every image. Use stylish "
+    "short sleeves or tailored blouse designs, tasteful traditional jewellery, and "
+    "a confident natural pose. Frame primarily as a waist-up or three-quarter portrait "
+    "so the neckline, blouse and visible navel are all clearly in frame. Use realistic "
+    "Indian home, courtyard, garden or veranda settings with natural daylight and "
+    "authentic camera photography. Each image must feature a different fictional "
+    "adult woman's face and hairstyle, a different saree and blouse colour, pose, "
+    "camera angle and background. Fashion glamour, not nudity: no exposed nipples, "
+    "no transparent fabric, no sexual activity, no text, logos, watermarks, borders "
+    "or collage."
 )
 
 SAREE_COLORS = ("royal blue", "emerald green", "wine red", "mustard yellow", "magenta pink", "teal", "lavender", "ivory and gold", "coral", "deep purple", "peacock green", "rose pink")
@@ -60,10 +63,10 @@ BACKGROUNDS = (
     "an airy balcony with greenery in the background"
 )
 BLOUSES = (
-    "a coordinated fully opaque sleeveless blouse",
-    "a matching short-sleeved blouse with a tasteful neckline",
-    "a contrasting fully opaque blouse with neat tailored details",
-    "a classic matching blouse with elbow-length sleeves"
+    "a fitted fully opaque short-sleeved blouse with a flattering deep sweetheart neckline that accentuates cleavage while fully covering the breasts",
+    "a tailored fully opaque blouse with a deep V neckline, secure support and visible cleavage while keeping all intimate areas covered",
+    "a fitted square-neck short-sleeved blouse with elegant seams and a secure opaque finish",
+    "a stylish sweetheart-neck blouse with short sleeves, supportive tailoring and a saree drape that leaves the navel visible"
 )
 HAIR = ("long loose waves", "a neat low bun with a few soft strands", "a simple braid", "shoulder-length softly curled hair", "a half-up hairstyle")
 
@@ -90,10 +93,10 @@ def make_variations(seed: str) -> list[str]:
         "elegant organza with a delicate woven edge"
     ), 4)
     framing = rng.sample((
-        "full-length vertical composition from a slightly low camera angle",
-        "three-quarter body composition from eye level",
-        "wide environmental portrait with the setting clearly visible",
-        "candid mid-step composition with natural movement"
+        "waist-up vertical fashion portrait with neckline and bare navel both clearly visible",
+        "three-quarter body composition from eye level, keeping the blouse neckline and exposed midriff in frame",
+        "slightly low-angle glamour-fashion portrait showing the fitted blouse, saree drape and visible navel",
+        "candid standing composition with one hand resting naturally at the waist, neckline and midriff visible"
     ), 4)
     lighting = rng.sample((
         "warm early-morning window light",
@@ -109,7 +112,7 @@ def make_variations(seed: str) -> list[str]:
             f"{backgrounds[i-1]}. Camera: {framing[i-1]}. Lighting: {lighting[i-1]}. "
             "Change the woman's facial structure, hairstyle, pose, saree silhouette, "
             "camera distance and scene composition from the other images. "
-            "Show a natural confident expression, realistic fabric folds and believable "
+            "Keep the cleavage accentuated but fully covered and the bare midriff with navel clearly visible; show a natural confident expression, realistic fabric folds and believable "
             "photography. One subject only, full or three-quarter length. "
             "No close-up portrait, no repeated model, no text or watermark."
         )
