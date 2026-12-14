@@ -28,6 +28,83 @@
       "sources": [],
       "instagram_media_id": "18006794912808588",
       "published_at": "2026-12-14T03:14:16.268998+00:00"
+    },
+    {
+      "id": "2026-12-14-03",
+      "slot": "afternoon-pixabay",
+      "status": "queued",
+      "topic": "pixabay-fashion-collection",
+      "language": "te",
+      "title": "ఈరోజు ఫ్యాషన్ కలెక్షన్ ✨",
+      "description": "నాలుగు అందమైన ఫ్యాషన్ లుక్స్ — మీకు నచ్చిన ఫోటో ఏది?",
+      "call_to_action": "మీ ఫేవరెట్ ఫోటో నంబర్ కామెంట్ చేయండి ❤️",
+      "hashtags": [
+        "#TeluguInstagram",
+        "#IndianFashion",
+        "#FashionInspiration",
+        "#Style",
+        "#Fashion"
+      ],
+      "image_urls": [
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-14/03-01.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-14/03-02.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-14/03-03.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-14/03-04.jpg"
+      ],
+      "alt_text": "Pixabay నుంచి సేకరించిన నాలుగు ఫ్యాషన్ ఫోటోలతో కూడిన కారౌసెల్.",
+      "is_factual": false,
+      "sources": [
+        "Unnatisilks: https://pixabay.com/photos/saree-indian-ethnic-clothing-723940/",
+        "Nnttien_91: https://pixabay.com/photos/vietnam-traditional-costume-woman-10567679/",
+        "zhuwei06191973: https://pixabay.com/photos/woman-elderly-red-clothes-8364265/",
+        "NinaWind: https://pixabay.com/photos/fashion-gothic-gothic-fashion-10458710/"
+      ],
+      "image_credits": [
+        {
+          "file": "fashion-model-01.jpg",
+          "pixabay_id": 723940,
+          "creator": "Unnatisilks",
+          "source_page": "https://pixabay.com/photos/saree-indian-ethnic-clothing-723940/",
+          "tags": "saree, indian, ethnic, clothing, fashion, silk, dress, woman, model, cotton, sari, khaki, orange, beauty, women fashion, designer, handloom cotton, traditional sarees, hand painted, fancy, summer cotton, exclusive, latest cotton, saree, saree, saree, saree, saree, sari",
+          "width": 2400,
+          "height": 3600,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 255170
+        },
+        {
+          "file": "fashion-model-02.jpg",
+          "pixabay_id": 10567679,
+          "creator": "Nnttien_91",
+          "source_page": "https://pixabay.com/photos/vietnam-traditional-costume-woman-10567679/",
+          "tags": "vietnam, traditional costume, woman, hat, garden, red, elegance, traditional vietnam, leaves, bamboo, decoration, culture, national costume, cultural tradition, nature, conical hat, ao dai",
+          "width": 3456,
+          "height": 5184,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 145449
+        },
+        {
+          "file": "fashion-model-03.jpg",
+          "pixabay_id": 8364265,
+          "creator": "zhuwei06191973",
+          "source_page": "https://pixabay.com/photos/woman-elderly-red-clothes-8364265/",
+          "tags": "woman, elderly, red clothes, yellow skirt, nepal, nepal, nepal, nepal, nepal, nepal",
+          "width": 3915,
+          "height": 5872,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 277615
+        },
+        {
+          "file": "fashion-model-04.jpg",
+          "pixabay_id": 10458710,
+          "creator": "NinaWind",
+          "source_page": "https://pixabay.com/photos/fashion-gothic-gothic-fashion-10458710/",
+          "tags": "fashion, gothic, gothic fashion, leather coat, platform boots, black color, makeup, facial features, sharp hairstyle, fishnet stockings, dark aesthetic, concrete floor, face, dark fashion, ombre lips, style, photography, woman, posing, aesthetic",
+          "width": 3648,
+          "height": 5472,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 58172
+        }
+      ]
     }
   ]
 }
