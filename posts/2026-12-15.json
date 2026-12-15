@@ -28,6 +28,83 @@
       "sources": [],
       "instagram_media_id": "18176169301463581",
       "published_at": "2026-12-15T03:12:48.371653+00:00"
+    },
+    {
+      "id": "2026-12-15-03",
+      "slot": "afternoon-pixabay",
+      "status": "queued",
+      "topic": "pixabay-fashion-collection",
+      "language": "te",
+      "title": "ఈరోజు ఫ్యాషన్ కలెక్షన్ ✨",
+      "description": "నాలుగు అందమైన ఫ్యాషన్ లుక్స్ — మీకు నచ్చిన ఫోటో ఏది?",
+      "call_to_action": "మీ ఫేవరెట్ ఫోటో నంబర్ కామెంట్ చేయండి ❤️",
+      "hashtags": [
+        "#TeluguInstagram",
+        "#IndianFashion",
+        "#FashionInspiration",
+        "#Style",
+        "#Fashion"
+      ],
+      "image_urls": [
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-15/03-01.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-15/03-02.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-15/03-03.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-15/03-04.jpg"
+      ],
+      "alt_text": "Pixabay నుంచి సేకరించిన నాలుగు ఫ్యాషన్ ఫోటోలతో కూడిన కారౌసెల్.",
+      "is_factual": false,
+      "sources": [
+        "Atal07: https://pixabay.com/photos/outdoor-saree-photoshoot-10097670/",
+        "Unnatisilks: https://pixabay.com/photos/saree-fashion-silk-dress-woman-362756/",
+        "Unnatisilks: https://pixabay.com/photos/saree-indian-ethnic-clothing-734931/",
+        "Harmoniapictura: https://pixabay.com/photos/woman-model-portrait-pose-style-6617238/"
+      ],
+      "image_credits": [
+        {
+          "file": "fashion-model-01.jpg",
+          "pixabay_id": 10097670,
+          "creator": "Atal07",
+          "source_page": "https://pixabay.com/photos/outdoor-saree-photoshoot-10097670/",
+          "tags": "outdoor saree photoshoot, back pose portrait, maroon saree, backless blouse design, braided hairstyle, dark pink lipstick, small bindi, elegant indian woman, traditional fashion, stylish saree look, looking at camera, aesthetic portrait, modern ethnic style, festive fashion, graceful pose, cutebarkha, a7 collection, ai generated",
+          "width": 2826,
+          "height": 4239,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 126429
+        },
+        {
+          "file": "fashion-model-02.jpg",
+          "pixabay_id": 362756,
+          "creator": "Unnatisilks",
+          "source_page": "https://pixabay.com/photos/saree-fashion-silk-dress-woman-362756/",
+          "tags": "saree, fashion, silk, dress, woman, model, clothing, indian, cotton, sari, orange, saree, saree, saree, saree, saree",
+          "width": 2400,
+          "height": 3600,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 243587
+        },
+        {
+          "file": "fashion-model-03.jpg",
+          "pixabay_id": 734931,
+          "creator": "Unnatisilks",
+          "source_page": "https://pixabay.com/photos/saree-indian-ethnic-clothing-734931/",
+          "tags": "saree, indian, ethnic, clothing, fashion, silk, dress, woman, model, cotton, sari, khaki, orange, beauty, women fashion, designer, handloom cotton, traditional sarees, hand painted, fancy, summer cotton, exclusive, latest cotton, saree, saree, saree, saree, saree",
+          "width": 2400,
+          "height": 3600,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 226061
+        },
+        {
+          "file": "fashion-model-04.jpg",
+          "pixabay_id": 6617238,
+          "creator": "Harmoniapictura",
+          "source_page": "https://pixabay.com/photos/woman-model-portrait-pose-style-6617238/",
+          "tags": "woman, model, portrait, pose, style, fashion, posing, young woman, girl, modeling, female, woman portrait, outdoors, photoshoot, woman, woman, woman, woman, woman, young woman, young woman, young woman, young woman",
+          "width": 4000,
+          "height": 6000,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 261354
+        }
+      ]
     }
   ]
 }
