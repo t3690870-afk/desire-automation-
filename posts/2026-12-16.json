@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-16",
+  "posts": [
+    {
+      "id": "2026-12-16-03",
+      "slot": "afternoon-pixabay",
+      "status": "queued",
+      "topic": "pixabay-fashion-collection",
+      "language": "te",
+      "title": "ఈరోజు ఫ్యాషన్ కలెక్షన్ ✨",
+      "description": "నాలుగు అందమైన ఫ్యాషన్ లుక్స్ — మీకు నచ్చిన ఫోటో ఏది?",
+      "call_to_action": "మీ ఫేవరెట్ ఫోటో నంబర్ కామెంట్ చేయండి ❤️",
+      "hashtags": [
+        "#TeluguInstagram",
+        "#IndianFashion",
+        "#FashionInspiration",
+        "#Style",
+        "#Fashion"
+      ],
+      "image_urls": [
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-16/03-01.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-16/03-02.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-16/03-03.jpg",
+        "https://raw.githubusercontent.com/t3690870-afk/desire-automation-/main/posts/images/2026-12-16/03-04.jpg"
+      ],
+      "alt_text": "Pixabay నుంచి సేకరించిన నాలుగు ఫ్యాషన్ ఫోటోలతో కూడిన కారౌసెల్.",
+      "is_factual": false,
+      "sources": [
+        "sonamabcd: https://pixabay.com/photos/sonam-prajapati-model-actor-indian-6893225/",
+        "indhidha2025: https://pixabay.com/photos/woman-organza-saree-model-fashion-9491202/",
+        "Shopkundusa: https://pixabay.com/photos/woman-wedding-indian-saree-7603569/",
+        "jonleong64: https://pixabay.com/photos/portrait-woman-posing-style-10222434/"
+      ],
+      "image_credits": [
+        {
+          "file": "fashion-model-01.jpg",
+          "pixabay_id": 6893225,
+          "creator": "sonamabcd",
+          "source_page": "https://pixabay.com/photos/sonam-prajapati-model-actor-indian-6893225/",
+          "tags": "sonam prajapati, model, actor, indian, girl, female, bride, dulhan, dulhan, dulhan, dulhan, dulhan, dulhan",
+          "width": 3376,
+          "height": 6000,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 163015
+        },
+        {
+          "file": "fashion-model-02.jpg",
+          "pixabay_id": 9491202,
+          "creator": "indhidha2025",
+          "source_page": "https://pixabay.com/photos/woman-organza-saree-model-fashion-9491202/",
+          "tags": "woman, organza, saree, model, fashion, sari, indian, portrait, clothing, female, dress",
+          "width": 2550,
+          "height": 3300,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 96789
+        },
+        {
+          "file": "fashion-model-03.jpg",
+          "pixabay_id": 7603569,
+          "creator": "Shopkundusa",
+          "source_page": "https://pixabay.com/photos/woman-wedding-indian-saree-7603569/",
+          "tags": "woman, wedding, indian saree, embroidered, traditional, ethnic wear, beauty, fashion, beautiful, pretty, attractive, girl, female, pose, model, portrait, indian saree, ethnic wear, ethnic wear, ethnic wear, ethnic wear, ethnic wear",
+          "width": 2000,
+          "height": 3000,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 330624
+        },
+        {
+          "file": "fashion-model-04.jpg",
+          "pixabay_id": 10222434,
+          "creator": "jonleong64",
+          "source_page": "https://pixabay.com/photos/portrait-woman-posing-style-10222434/",
+          "tags": "portrait, woman, posing, style, fashion",
+          "width": 4273,
+          "height": 6409,
+          "license": "Pixabay Content License; check restrictions before reuse",
+          "bytes": 174842
+        }
+      ]
+    }
+  ]
+}
