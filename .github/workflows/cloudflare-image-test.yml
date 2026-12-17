@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   generate:
+    if: false
     name: Generate preview only (no Instagram publishing)
     runs-on: ubuntu-latest
     timeout-minutes: 10
