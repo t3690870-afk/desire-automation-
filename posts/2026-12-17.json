@@ -4,7 +4,7 @@
     {
       "id": "2026-12-17-01",
       "slot": "morning",
-      "status": "publishing",
+      "status": "published",
       "topic": "indian-sleeveless-blouse-fashion",
       "language": "te",
       "title": "ఉదయపు వెలుగులో నాలుగు అందమైన లుక్స్ 🌸",
@@ -26,13 +26,8 @@
       "alt_text": "నాలుగు వేర్వేరు సహజమైన స్లీవ్‌లెస్ బ్లౌజ్ ఫ్యాషన్ ఫోటోలు; ప్రతి చిత్రంలో వయోజన భారతీయ మహిళ.",
       "is_factual": false,
       "sources": [],
-      "child_container_ids": [
-        "18052668152684537",
-        "18052668170684537",
-        "18052668203684537",
-        "18052668245684537"
-      ],
-      "carousel_container_id": "18052668305684537"
+      "instagram_media_id": "18009606599992301",
+      "published_at": "2026-12-17T02:14:09.775580+00:00"
     }
   ]
 }
