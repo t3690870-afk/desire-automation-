@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   publish-test-carousel:
-    if: ${{ inputs.confirm_publish == 'POST' }}
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
